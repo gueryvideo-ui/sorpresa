@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Katy ❤️</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            transition: background 1s ease;
+        }
+
+        /* --- PREGUNTA INICIAL --- */
+        #mainContainer {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+        #siBtn { background: #1976d2; color: white; }
+        #noBtn { background: #cfd8dc; position: relative; }
+
+        /* --- CARTA E IMAGEN 1 --- */
+        #contenidoSorpresa {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            transition: transform 1.2s cubic-bezier(0.45, 0.05, 0.55, 0.95), opacity 1s ease;
+        }
+
+        .carta {
+            width: 85%;
+            max-width: 600px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            text-align: center;
+            border-top: 6px solid #1976d2;
+            line-height: 1.6;
+        }
+
+        .foto1 {
+            width: 320px;
+            border: 10px solid white;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* --- IMAGEN ROSAS --- */
+        #pantallaRosas {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            z-index: 100;
+        }
+
+        #pantallaRosas img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* --- FINAL NEGRO CON TQM CRECIENDO --- */
+        #finalNegro {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .tqm-texto {
+            font-size: 4rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            /* Animación de latido y crecimiento */
+            animation: crecerLatido 3s ease-in-out infinite;
+        }
+
+        @keyframes crecerLatido {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.8); opacity: 1; text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+            100% { transform: scale(1.2); opacity: 0.9; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainContainer">
+        <h1 style="color: #1976d2;">¿Quieres ser mi San Valentín?</h1>
+        <button id="siBtn" onclick="aceptar()">SÍ</button>
+        <button id="noBtn" onmouseover="moverBoton(this)">No</button>
+    </div>
+
+    <div id="contenidoSorpresa">
+        <div class="carta">
+            <p>"Hoy celebramos nuestro primer 14 de febrero juntos, y no puedo dejar de sentirme afortunado de tenerte a mi lado. Quiero que sepas que te quiero muchísimo y que eres increíblemente importante para mí. Gracias por aceptar ser mi valentín jajaja, me haces muy feliz. Te prometo que el próximo 14 de febrero estaremos juntitos."</p>
+            <p style="color: #1976d2; font-weight: bold; font-size: 1.2rem;">Con cariño para Katy ❤️</p>
+        </div>
+        <img src="nuestra-foto.jpg.jpeg" class="foto1">
+    </div>
+
+    <div id="pantallaRosas">
+        <img src="rosas.jpeg">
+    </div>
+
+    <div id="finalNegro">
+        <div class="tqm-texto">TQM</div>
+    </div>
+
+    <script>
+        let escalaSi = 1;
+
+        function moverBoton(boton) {
+            const x = Math.random() * (window.innerWidth - boton.offsetWidth);
+            const y = Math.random() * (window.innerHeight - boton.offsetHeight);
+            boton.style.position = "absolute";
+            boton.style.left = x + "px";
+            boton.style.top = y + "px";
+            escalaSi += 0.3;
+            document.getElementById('siBtn').style.transform = `scale(${escalaSi})`;
+        }
+
+        function aceptar() {
+            document.getElementById('mainContainer').style.display = 'none';
+            const sorpresa = document.getElementById('contenidoSorpresa');
+            sorpresa.style.display = 'flex';
+
+            // 1. Esperar 30 segundos
+            setTimeout(() => {
+                // Deslizar carta e imagen 1
+                sorpresa.style.transform = "translateX(-150%)";
+                sorpresa.style.opacity = "0";
+
+                setTimeout(() => {
+                    // 2. Mostrar imagen rosas.jpg
+                    const rosas = document.getElementById('pantallaRosas');
+                    rosas.style.display = 'block';
+
+                    // 3. Esperar 3 segundos con las rosas
+                    setTimeout(() => {
+                        rosas.style.display = 'none';
+                        // 4. Pantalla negra y TQM
+                        const final = document.getElementById('finalNegro');
+                        final.style.display = 'flex';
+                        setTimeout(() => { final.style.opacity = '1'; }, 100);
+                    }, 3000); 
+
+                }, 1000); 
+            }, 30000); 
+        }
+    </script>
+</body>
+</html>
